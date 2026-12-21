@@ -458,6 +458,31 @@ h3{font-weight:700}
 .bk-done button{margin-top:12px;background:none;border:0;color:var(--bl);font-weight:700;padding:0;cursor:pointer;text-decoration:underline}
 .bk-out.ok{background:#eef3fa;color:var(--nv)}
 @media(max-width:560px){.bk-go{margin:0 18px 16px;width:calc(100% - 36px)}.bk-done{margin:0 18px 18px}.pk[data-k=job]{grid-template-columns:1fr 1fr}}
+
+/* v3.1: split hero, photo never covered (Rebecca 21 Dec) */
+@media(min-width:1101px){
+.hv3 .sl,.hv3 .wipe-wrap{left:42%}
+.hv3 .sl{inset:0 0 0 42%}
+.hv3 .hv-shade{left:42%;background:linear-gradient(180deg,rgba(7,22,49,.55),rgba(7,22,49,0) 22%)}
+.hv3 .hv-in{max-width:none;margin:0;padding:0;display:block}
+.hv-card{position:absolute;left:0;top:0;bottom:0;width:42%;display:flex;flex-direction:column;justify-content:center;padding:150px max(44px,calc((100vw - 1360px)/2 + 32px)) 48px;padding-right:48px;border-top:0;box-shadow:none;background-color:var(--nv)}
+.hv-card::after{content:"";position:absolute;right:0;top:0;bottom:0;width:5px;background:var(--sky)}
+.hv-cap{position:absolute;right:32px;bottom:32px;min-width:0;width:300px;padding:12px 16px 12px}
+.hv-cap b{font-size:16px}
+}
+@media(min-width:1101px) and (max-height:760px){.hv-card{padding-top:124px;padding-bottom:28px}.hv-ross{padding:10px 0}.hv-q{margin-top:14px}.hv3 h1{margin-bottom:14px}}
+@media(min-width:1101px){.hv3 .wipe{right:calc(var(--x,0%) * .58)}}
+@media(max-width:1100px){.hv3{height:auto;min-height:100svh}.hv3 .sl,.hv3 .wipe,.hv3 .hv-shade{bottom:auto;height:50svh}.hv3 .hv-shade{background:linear-gradient(180deg,rgba(7,22,49,.6),transparent 35%)}
+ .hv3 .hv-in{position:relative;inset:auto;padding:50svh 0 0;display:block}.hv-card{width:100%;border-top:0;box-shadow:none;background-color:var(--nv)}.hv-cap{position:absolute;right:16px;top:calc(50svh - 74px)}}
+@media(max-width:700px){.hv3 .sl,.hv3 .wipe,.hv3 .hv-shade{height:44svh}.hv3 .hv-in{padding-top:44svh}.hv-cap{top:calc(44svh - 62px);max-width:230px}}
+
+/* compact caption pill so the photo stays clear */
+.hv3 .hv-cap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:auto;max-width:none;min-width:0;padding:8px 14px;background:rgba(255,255,255,.94);border-radius:3px}
+.hv3 .hv-cap b{font-size:14px;margin:0}.hv3 .hv-cap small{display:none}.hv3 .hv-cap .st{font-size:10.5px}
+.hv3 .hv-cap .dots{flex-basis:100%;margin-top:2px}
+@media(min-width:1101px){.hv3 .hv-cap{right:24px;bottom:24px}.hv3{height:calc(100vh - 35px);height:calc(100svh - 35px)}}
+@media(max-width:1100px){.hv3 .hv-cap{top:calc(50svh - 62px);right:12px}}
+@media(max-width:700px){.hv3 .hv-cap{top:calc(44svh - 58px);right:10px;max-width:calc(100% - 20px)}.hv3 .hv-cap b{font-size:13px}}
 </style>
 </head>
 <body>
