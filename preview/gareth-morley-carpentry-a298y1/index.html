@@ -452,6 +452,22 @@ h2{line-height:1.04!important}
 .area.go li{opacity:1;transform:none}
 .area li button.tour{border-color:var(--hn);background:#fbf0e1}
 @media(prefers-reduced-motion:reduce){.mapw .cov,.mapw .lnd,.mapw .lb.main,.area li{opacity:1;transform:none;transition:none}.mapw.go .bs .pulse{animation:none}}
+/* hero layout in normal flow: nothing can overlap at any window size */
+.lvh{height:auto!important;min-height:calc(100vh - 115px);min-height:calc(100svh - 115px);display:flex;flex-direction:column}
+.lvh-in{position:relative!important;inset:auto!important;flex:1 0 auto;width:100%;padding:56px 32px 32px!important;justify-content:center!important}
+.lvh-bar{position:relative!important;width:100%;flex:none}
+.lvh h1{font-size:clamp(40px,min(6vw,9.5vh),92px)!important}
+.lvh-sub{margin:min(20px,2.4vh) 0 min(30px,3.4vh)!important}
+@media(max-width:860px){.lvh{min-height:calc(100svh - 105px)}.lvh-in{justify-content:flex-end!important;padding:48px 20px 24px!important}.lvh-bar{padding:0 0 84px!important}.lvh h1{font-size:clamp(34px,10vw,44px)!important}}
+@media(min-width:861px){.lvh-bar{padding-bottom:92px!important}}
+/* header never wraps */
+.nv a,.htel,.hd .hbk,.lg b,.lg small{white-space:nowrap}
+@media(max-width:1360px){.hd .wrap{gap:14px}.nv a{letter-spacing:.08em;font-size:12.5px;padding-left:10px;padding-right:10px}.hd .hbk{padding:14px 18px;font-size:15px}}
+@media(max-width:1280px){.htel span{display:none}}
+@media(max-width:1100px){.nv{display:none}.burger{display:block}.menu .nv{display:flex}}
+/* short phones: hero fits above the call bar */
+@media(max-width:860px){.lvh-cta .tel{display:none}}
+@media(max-width:860px) and (max-height:760px){.lvh-in{padding:28px 20px 16px!important}.lvh .mono{margin-bottom:10px;font-size:10.5px}.lvh h1{font-size:30px!important}.lvh-sub{font-size:14.5px!important;margin:8px 0 14px!important}.lvh-cta .btn{padding:13px 20px;min-height:44px}.lvh-bar{padding-bottom:76px!important}}
 /* footer: no fretwork edge */
 .ft::before{display:none}.ft{border-top:1px solid rgba(232,197,151,.15)}
 /* closing contact card (replaces the photo band) */
