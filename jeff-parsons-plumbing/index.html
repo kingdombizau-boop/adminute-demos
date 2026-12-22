@@ -399,6 +399,11 @@ h3{font-weight:600;line-height:1.2;letter-spacing:-.02em}
 .rdy{margin-top:30px;background:#4a545e;color:#b9c4ce;cursor:not-allowed}.rdy:hover{transform:none}
 .rdy.on{background:var(--b);color:#fff;cursor:pointer;box-shadow:0 14px 30px -14px rgba(26,116,216,.9)}
 .rdn{font-size:14px;color:#aeb9c3;margin-top:12px}
+
+/* v7 hero: v6 timings x 1.7 */
+.hero h1 .w{transition-duration:.42s}
+.hero.tight .ring .pr{transition:stroke-dashoffset .85s cubic-bezier(.6,0,.3,1)}
+.ring,.ring .bg{transition-duration:.34s}.ring .ck{transition:stroke-dashoffset .42s}
 .cal-ok{min-height:50px;padding:0 22px;border:0;border-radius:var(--cr,10px);background:var(--calA,#111);color:var(--calOn,#fff);font-weight:700;margin-top:6px}</style>
 </head>
 <body>
@@ -454,7 +459,7 @@ function fit(){const r=hp.getBoundingClientRect(),hr=H.getBoundingClientRect();d
  ring.style.left=(px-(r.left-hr.left))+'px';ring.style.top=(py-(r.top-hr.top)-6)+'px';const rs=Math.max(70,Math.min(140,150*s*2));ring.style.width=ring.style.height=rs+'px';ring.style.margin=(-rs/2)+'px 0 0 '+(-rs/2)+'px'}
 addEventListener('resize',fit);img.complete?fit():img.addEventListener('load',fit);setTimeout(fit,300);
 let drops=[],parts=[],rings=[],level=0,target=0,spread=0,spreadT=0,phase='idle',t0=0,lastDrop=0,hits=0;
-const T={leak:120,scan:1050,tight:1250,fixed:1900,end:14000};
+const T={leak:200,scan:1785,tight:2125,fixed:3230,end:15500};
 function setPhase(p){phase=p;H.classList.toggle('scan',p==='scan'||p==='tight');H.classList.toggle('tight',p==='tight');H.classList.toggle('fixed',p==='fixed');
  chip.textContent=p==='leak'?'Leak at the trap joint':p==='scan'?'Found it: loose slip nut':p==='tight'?'Tightening…':p==='fixed'?'Fixed. No more drips.':'Under the kitchen sink'}
 function reset(){drops=[];parts=[];rings=[];level=0;target=0;spread=0;spreadT=0;hits=0;w1.classList.remove('hit');w2.classList.remove('hit');setPhase('idle');t0=performance.now()}
@@ -464,7 +469,7 @@ function surf(){return L.floor-level}
 function frame(now){const t=now-t0;
  if(phase==='idle'&&t>T.leak)setPhase('leak');if(phase==='leak'&&t>T.scan)setPhase('scan');if(phase==='scan'&&t>T.tight)setPhase('tight');if(phase==='tight'&&t>T.fixed)setPhase('fixed');if(t>T.end)reset();
  const leaking=phase==='leak'||phase==='scan'||false;
- const gap=300;
+ const gap=510;
  if(leaking&&now-lastDrop>gap){drop();lastDrop=now;target=Math.min(Hh*.13,target+5);spreadT=Math.min(1,spreadT+.035)}
  if(phase==='fixed'){target=0;spreadT=Math.max(0,spreadT-.004)}
  level+=(target-level)*.03;spread+=(spreadT-spread)*.04;
@@ -477,7 +482,7 @@ function frame(now){const t=now-t0;
   for(let x=x0+20;x<=x1-20;x+=8){const edge=Math.min(1,(x-x0)/60,(x1-x)/60);const y=L.floor-level*edge*Math.min(1,1-Math.abs(x-cx)/(half*1.6))+Math.sin(x*.035+now*.004)*2.2*edge;x===x0+20?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.stroke()}
  // drops
  const fl=Math.min(surf(),L.floor);
- drops=drops.filter(d=>{d.vy+=.9;d.y+=d.vy;if(d.y>=fl-2){for(let i=0;i<5;i++)parts.push({x:d.x,y:fl-2,vx:(Math.random()-.5)*3.2,vy:-1.5-Math.random()*2.6,l:1});rings.push({x:d.x,y:fl-1,r:2,a:.8});return false}
+ drops=drops.filter(d=>{d.vy+=.36;d.y+=d.vy;if(d.y>=fl-2){for(let i=0;i<5;i++)parts.push({x:d.x,y:fl-2,vx:(Math.random()-.5)*3.2,vy:-1.5-Math.random()*2.6,l:1});rings.push({x:d.x,y:fl-1,r:2,a:.8});return false}
   const st=Math.min(2.6,1+d.vy*.1);ctx.fillStyle='rgba(79,182,240,.95)';ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=1.6;ctx.beginPath();ctx.ellipse(d.x,d.y,d.r,d.r*st,0,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.arc(d.x-d.r*.35,d.y-d.r*.4,d.r*.35,0,7);ctx.fill();return true});
  // forming drop at leak point
  if(leaking){const k=((now-lastDrop)/gap);ctx.fillStyle='rgba(79,182,240,.95)';ctx.strokeStyle='#fff';ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(L.x,L.y+4+k*5,2.5+k*4,3+k*5.5,0,0,7);ctx.fill();ctx.stroke()}
